@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono, Outfit } from "next/font/google";
+import "./globals.css";
+import { AppContextProvider } from "@/context/AppContext";
+import { Toaster } from "react-hot-toast";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const outfit = Outfit({ subsets: ["latin"], weight: ["300", "400", "500"] });
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "Eldics Store",
+    template: "%s | Eldics Store",
+  },
+  description:
+    "Shop electronics, accessories, and everyday essentials with fast shipping and secure Paystack checkout at Eldics Store.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${outfit.className} antialiased text-gray-700`}
+      >
+        <AppContextProvider>
+          <Toaster />
+          {children}
+        </AppContextProvider>
+      </body>
+    </html>
+  );
+}
